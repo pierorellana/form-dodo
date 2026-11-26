@@ -1,0 +1,67 @@
+/* Estructura de página: ancho de contenido, cabecera, pie y rejillas de pantalla. */
+.sv-wrap {
+  /* Márgenes laterales. En horizontal respetan las safe areas de iOS; en pantallas
+     sin muesca valen exactamente --gutter, igual que el diseño original. */
+  --gutter: 22px;
+  --gutter-l: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-r: max(var(--gutter), env(safe-area-inset-right));
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+
+/* Cabecera */
+.sv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: 14px;
+}
+.sv-nav { display: flex; align-items: center; gap: 4px; }
+
+/* Pie */
+.sv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  font-size: 13px;
+  color: var(--mute);
+}
+.sv-foot a { color: var(--ink2); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.sv-foot a:hover { color: var(--ink); }
+
+/* Inicio */
+.sv-home { flex: 1; display: flex; align-items: center; padding-top: 28px; padding-bottom: 40px; }
+
+/* Formulario */
+.sv-form { flex: 1; padding-top: 16px; }
+.sv-fgrid { display: grid; gap: 0; }
+.sv-aside { padding-bottom: 8px; }
+.sv-main { min-width: 0; padding-top: 20px; }
+.sv-fields { display: grid; gap: 20px; }
+.sv-row { display: grid; gap: 20px 14px; }
+.sv-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sv-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 8px 0 40px;
+}
+
+/* Confirmación */
+.sv-done { flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 28px; padding-bottom: 48px; text-align: center; }
+.sv-done-in { max-width: 520px; }
+
+/* Preguntas frecuentes y cuidados */
+.sv-page { flex: 1; padding-top: 16px; padding-bottom: 56px; }
+.sv-pgrid { display: grid; gap: 20px; }

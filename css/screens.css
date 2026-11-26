@@ -1,0 +1,54 @@
+/* Estilos propios de cada pantalla. */
+
+/* ── Inicio ───────────────────────────────────────────────────────── */
+.sv-hero { max-width: 620px; animation: svIn .7s ease both; }
+.sv-kick { font-size: 15px; color: var(--mute); margin: 0; }
+.sv-name { font-style: italic; font-size: clamp(64px, 13cqi, 136px); line-height: .95; margin: 10px 0 0; }
+.sv-lead { font-size: clamp(18px, 2.4cqi, 22px); line-height: 1.4; letter-spacing: .02em; color: var(--ink2); margin: 14px 0 0; max-width: 34ch; }
+.sv-love { font-family: var(--font-serif); font-style: italic; font-size: clamp(19px, 2.4cqi, 23px); line-height: 1.35; color: var(--mute); margin: 4px 0 0; }
+.sv-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+/* Métodos de pago (solo informativo) */
+.sv-pay { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); max-width: 520px; }
+.sv-pay-h { font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); margin: 0 0 12px; }
+.sv-pay-g { display: grid; gap: 12px; }
+.sv-pay-c { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 4px 12px; }
+.sv-pay-city { font-family: var(--font-serif); font-style: italic; font-size: 18px; line-height: 1.3; color: var(--brand); margin: 0; }
+.sv-pay-l { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.sv-pay-l li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.4; color: var(--ink2); white-space: nowrap; }
+.sv-pay-ic { flex: none; color: var(--brand); transform: translateY(-.5px); }
+
+/* ── Formulario ───────────────────────────────────────────────────── */
+.sv-stepn { font-size: 14px; color: var(--mute); margin: 16px 0 0; }
+.sv-h { font-size: clamp(32px, 5cqi, 44px); line-height: 1.1; margin: 4px 0 0; }
+.sv-asnote { display: none; }
+.sv-pane.from-r { animation: svR .4s ease both; }
+.sv-pane.from-l { animation: svL .4s ease both; }
+
+/* ── Confirmación ─────────────────────────────────────────────────── */
+.sv-badge { width: 64px; height: 64px; margin: 0 auto 26px; display: block; }
+.sv-badge circle { transform-origin: center; animation: svPop .45s ease both; }
+.sv-badge path { stroke-dasharray: 32; stroke-dashoffset: 32; animation: svDraw .4s .35s ease forwards; }
+.sv-done p { color: var(--ink2); font-size: 17px; margin: 14px auto 0; max-width: 38ch; }
+.sv-next { list-style: none; margin: 30px 0 34px; padding: 0; text-align: left; border-top: 1px solid var(--line); }
+.sv-next li { display: grid; grid-template-columns: 32px 1fr; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink2); animation: svIn .4s ease both; }
+.sv-next li:nth-child(1) { animation-delay: .7s; }
+.sv-next li:nth-child(2) { animation-delay: .8s; }
+.sv-next li:nth-child(3) { animation-delay: .9s; }
+.sv-next b { font-weight: 500; color: var(--mute); }
+.sv-done-a { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* ── Preguntas frecuentes y cuidados posteriores ──────────────────── */
+.sv-pt { font-size: clamp(36px, 6cqi, 56px); line-height: 1.05; margin: 0; }
+.sv-pp { color: var(--mute); margin: 12px 0 0; max-width: 36ch; }
+.sv-care { border-top: 1px solid var(--line); }
+.sv-care section { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 4px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sv-care-n { font-family: var(--font-serif); font-style: italic; font-size: 17px; color: var(--mute); line-height: 1.6; }
+.sv-care h2 { font-family: var(--font-serif); font-weight: 400; font-size: 23px; margin: 0 0 6px; line-height: 1.25; }
+.sv-care ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sv-care li { position: relative; padding-left: 18px; color: var(--ink2); font-size: 15px; line-height: 1.55; }
+.sv-care li::before { content: ""; position: absolute; left: 0; top: .78em; width: 8px; height: 1px; background: var(--bd-h); }
+.sv-care p { margin: 0; color: var(--ink2); font-size: 15px; line-height: 1.6; max-width: 56ch; }
+.sv-care-note { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 4px; padding: 22px 0 0; margin: 0; }
+.sv-care-note span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); line-height: 2.1; }
+.sv-care-note p { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; color: var(--ink); }

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6D9AB">
+  <meta name="description" content="Dodogioo — tatuajes personalizados de minimalismo y fine line en Guayaquil y Milagro. Envía tu consulta.">
+  <title>Dodogioo — Consultas de tatuajes</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="sv" id="app">
+
+  <!-- ═══ Cabecera ═══ -->
+  <header class="sv-wrap sv-top">
+    <button class="sv-brand" type="button" data-action="home" aria-label="Dodogioo, ir al inicio">Dodogioo</button>
+    <nav class="sv-nav" aria-label="Información">
+      <button class="sv-nl" type="button" data-action="faq" data-nav="faq">Preguntas</button>
+      <button class="sv-nl" type="button" data-action="care" data-nav="care">Cuidados</button>
+    </nav>
+  </header>
+
+  <!-- ═══ Inicio ═══ -->
+  <main class="sv-wrap sv-home" data-screen="home">
+    <div class="sv-hero">
+      <p class="sv-kick">Tatuajes personalizados · Guayaquil y Milagro</p>
+      <h1 class="sv-serif sv-name">Dodogioo</h1>
+      <p class="sv-lead">minimalismo &amp; fine line</p>
+      <p class="sv-love">con amor siempre.</p>
+      <div class="sv-cta"><button class="sv-btn" type="button" data-action="form">Enviar una consulta</button></div>
+      <section class="sv-pay" aria-labelledby="sv-pay-h">
+        <h2 class="sv-pay-h" id="sv-pay-h">Métodos de pago</h2>
+        <div class="sv-pay-g">
+          <div class="sv-pay-c">
+            <p class="sv-pay-city">Guayaquil</p>
+            <ul class="sv-pay-l">
+              <li><svg class="sv-pay-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6 9.5v5M18 9.5v5"></path></svg><span>Efectivo</span></li>
+              <li><svg class="sv-pay-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15M15.5 5.5L19 9l-3.5 3.5"></path><path d="M20 15H5M8.5 11.5L5 15l3.5 3.5"></path></svg><span>Transferencia bancaria</span></li>
+              <li><svg class="sv-pay-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"></rect><path d="M2.5 10h19M6.5 15h4"></path></svg><span>Tarjeta de crédito</span></li>
+            </ul>
+          </div>
+          <div class="sv-pay-c">
+            <p class="sv-pay-city">Milagro</p>
+            <ul class="sv-pay-l">
+              <li><svg class="sv-pay-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6 9.5v5M18 9.5v5"></path></svg><span>Efectivo</span></li>
+              <li><svg class="sv-pay-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h15M15.5 5.5L19 9l-3.5 3.5"></path><path d="M20 15H5M8.5 11.5L5 15l3.5 3.5"></path></svg><span>Transferencia bancaria</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ═══ Formulario de consulta (4 pasos) ═══ -->
+  <main class="sv-wrap sv-form" data-screen="form" hidden>
+    <div class="sv-fgrid">
+      <aside class="sv-aside">
+        <div class="sv-steps" role="list" aria-label="Pasos de la consulta">
+          <button class="sv-step" type="button" role="listitem" data-step="1" aria-label="Paso 1: Tus datos"><span class="sv-step-l">Tus datos</span></button>
+          <button class="sv-step" type="button" role="listitem" data-step="2" aria-label="Paso 2: Tu tatuaje"><span class="sv-step-l">Tu tatuaje</span></button>
+          <button class="sv-step" type="button" role="listitem" data-step="3" aria-label="Paso 3: Disponibilidad"><span class="sv-step-l">Disponibilidad</span></button>
+          <button class="sv-step" type="button" role="listitem" data-step="4" aria-label="Paso 4: Revisión"><span class="sv-step-l">Revisión</span></button>
+        </div>
+        <p class="sv-stepn" data-step-count></p>
+        <h1 class="sv-serif sv-h" data-step-title></h1>
+        <p class="sv-asnote">Revisaré tu consulta y te escribiré directamente por Instagram.</p>
+      </aside>
+
+      <section class="sv-main" aria-live="polite">
+        <p class="sv-banner" role="alert" data-banner hidden>Revisa los campos marcados para continuar.</p>
+
+        <!-- Paso 1 — Sobre ti -->
+        <div class="sv-pane sv-fields" data-pane="1" hidden>
+          <div class="sv-field" data-field="name">
+            <label class="sv-label" for="sv-name">Nombre completo</label>
+            <input id="sv-name" class="sv-input" type="text" autocomplete="name" placeholder="Nombre y apellidos" data-input="name">
+            <p class="sv-err" data-err="name" hidden></p>
+          </div>
+          <fieldset class="sv-field" data-field="dob">
+            <legend class="sv-label">Fecha de nacimiento</legend>
+            <div class="sv-date">
+              <input inputmode="numeric" autocomplete="bday-day" placeholder="Día" aria-label="Día" data-input="dd"><i aria-hidden="true"></i>
+              <select aria-label="Mes" data-input="mm"><option value="">Mes</option><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select><i aria-hidden="true"></i>
+              <input inputmode="numeric" autocomplete="bday-year" placeholder="Año" aria-label="Año" data-input="yyyy">
+            </div>
+            <p class="sv-err" data-err="dob" hidden></p>
+          </fieldset>
+          <div class="sv-field" data-field="city" role="group" aria-labelledby="sv-city">
+            <p class="sv-label" id="sv-city">Ciudad</p>
+            <div class="sv-seg" data-group="city">
+              <button class="sv-seg-b" type="button" aria-pressed="false" data-value="Guayaquil">Guayaquil</button>
+              <button class="sv-seg-b" type="button" aria-pressed="false" data-value="Milagro">Milagro</button>
+            </div>
+            <p class="sv-err" data-err="city" hidden></p>
+          </div>
+          <div class="sv-row">
+            <div class="sv-field" data-field="ig">
+              <label class="sv-label" for="sv-ig">Tu Instagram</label>
+              <div class="sv-at"><span aria-hidden="true">@</span><input id="sv-ig" class="sv-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="usuario" data-input="ig"></div>
+              <p class="sv-err" data-err="ig" hidden></p>
+            </div>
+            <div class="sv-field" data-field="ig2">
+              <label class="sv-label" for="sv-ig2">Confírmalo</label>
+              <div class="sv-at"><span aria-hidden="true">@</span><input id="sv-ig2" class="sv-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="usuario" data-input="ig2"></div>
+              <p class="sv-err" data-err="ig2" hidden></p>
+              <p class="sv-ok" data-ig-match hidden>Coincide</p>
+            </div>
+          </div>
+          <p class="sv-help sv-help--under-grid">Te contactaré únicamente por Instagram, a este usuario.</p>
+        </div>
+
+        <!-- Paso 2 — Tu tatuaje -->
+        <div class="sv-pane sv-fields" data-pane="2" hidden>
+          <div class="sv-field" data-field="idea">
+            <label class="sv-label" for="sv-idea">Tu idea</label>
+            <textarea id="sv-idea" class="sv-input sv-area" placeholder="Qué te gustaría tatuarte, el estilo que te gusta, lo que significa para ti…" data-input="idea"></textarea>
+            <span class="sv-count" data-idea-count></span>
+            <p class="sv-err" data-err="idea" hidden></p>
+          </div>
+          <div class="sv-field" data-field="color" role="group" aria-labelledby="sv-col">
+            <p class="sv-label" id="sv-col">Negro o color</p>
+            <div class="sv-seg" data-group="color">
+              <button class="sv-seg-b" type="button" aria-pressed="false" data-value="bn">Negro y gris</button>
+              <button class="sv-seg-b" type="button" aria-pressed="false" data-value="color">Color</button>
+            </div>
+            <p class="sv-err" data-err="color" hidden></p>
+          </div>
+          <div class="sv-field">
+            <p class="sv-label">Imágenes de referencia<small>opcional · hasta 3</small></p>
+            <label class="sv-add" data-dropzone>
+              <input class="sv-sr" type="file" accept="image/*" data-file-input>
+              <span class="sv-add-ic" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#684217" stroke-width="1.4" stroke-linecap="round"><path d="M6 1.5v9M1.5 6h9"></path></svg></span>
+              <span class="sv-add-t">Añadir imagen</span>
+              <span class="sv-add-c" data-file-count></span>
+            </label>
+            <div class="sv-add is-full" role="status" data-file-full hidden><span class="sv-add-t">Has alcanzado el máximo de imágenes</span><span class="sv-add-c" data-file-count></span></div>
+            <input class="sv-sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true" data-replace-input>
+            <p class="sv-err" role="alert" data-err="file" hidden></p>
+            <div class="sv-gal" data-gallery hidden></div>
+          </div>
+          <div class="sv-field" data-field="zone" role="group" aria-labelledby="sv-zone">
+            <p class="sv-label" id="sv-zone">Zona del cuerpo</p>
+            <div class="sv-chips" data-group="zone">
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="antebrazo">Antebrazo</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="muneca">Muñeca</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="tobillo">Tobillo</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="costillas">Costillas</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="hombro">Hombro</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="espalda">Espalda</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="clavicula">Clavícula</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="oreja">Detrás de la oreja</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="dedo">Dedo</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="cadera">Cadera</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="pantorrilla">Pantorrilla</button>
+              <button class="sv-chip" type="button" aria-pressed="false" data-value="otra">Otra ubicación</button>
+            </div>
+            <input class="sv-input sv-input--sub" type="text" placeholder="¿Qué zona tienes en mente?" aria-label="Otra zona" data-input="zoneOther" hidden>
+            <p class="sv-err" data-err="zone" hidden></p>
+          </div>
+          <div class="sv-field" data-field="size" role="group" aria-labelledby="sv-size">
+            <p class="sv-label" id="sv-size">Tamaño aproximado</p>
+            <div class="sv-list" data-group="size">
+              <button class="sv-li" type="button" aria-pressed="false" data-value="s">Pequeño<span>2–5 cm</span></button>
+              <button class="sv-li" type="button" aria-pressed="false" data-value="m">Mediano<span>5–10 cm</span></button>
+              <button class="sv-li" type="button" aria-pressed="false" data-value="l">Grande<span>10–15 cm</span></button>
+              <button class="sv-li" type="button" aria-pressed="false" data-value="xl">Extra grande<span>más de 15 cm</span></button>
+              <button class="sv-li" type="button" aria-pressed="false" data-value="custom">Personalizado<span>otra medida</span></button>
+            </div>
+            <input class="sv-input sv-input--sub" type="text" placeholder="Por ejemplo: 7 × 4 cm" aria-label="Medida aproximada" data-input="sizeCustom" hidden>
+            <p class="sv-err" data-err="size" hidden></p>
+          </div>
+        </div>
+
+        <!-- Paso 3 — Disponibilidad -->
+        <div class="sv-pane" data-pane="3" hidden>
+          <div class="sv-field" data-field="avail" role="group" aria-labelledby="sv-av">
+            <p class="sv-label" id="sv-av">¿Cuándo te viene mejor?</p>
+            <p class="sv-help sv-help--lead">Elige todas las que quieras. Es una preferencia, no una reserva.</p>
+            <div class="sv-avg" data-group="avail">
+              <div class="sv-avg-row" role="group" aria-label="Días laborables">
+                <p class="sv-avg-d">Días laborables</p>
+                <div class="sv-av">
+                  <button class="sv-avb" type="button" aria-pressed="false" aria-label="Días laborables — Mañana" data-value="wd-am"><b>Mañana</b><i aria-hidden="true"></i></button>
+                  <button class="sv-avb" type="button" aria-pressed="false" aria-label="Días laborables — Tarde" data-value="wd-pm"><b>Tarde</b><i aria-hidden="true"></i></button>
+                  <button class="sv-avb" type="button" aria-pressed="false" aria-label="Días laborables — Noche" data-value="wd-ni"><b>Noche</b><i aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="sv-avg-row" role="group" aria-label="Fines de semana">
+                <p class="sv-avg-d">Fines de semana</p>
+                <div class="sv-av">
+                  <button class="sv-avb" type="button" aria-pressed="false" aria-label="Fines de semana — Mañana" data-value="we-am"><b>Mañana</b><i aria-hidden="true"></i></button>
+                  <button class="sv-avb" type="button" aria-pressed="false" aria-label="Fines de semana — Tarde" data-value="we-pm"><b>Tarde</b><i aria-hidden="true"></i></button>
+                  <button class="sv-avb" type="button" aria-pressed="false" aria-label="Fines de semana — Noche" data-value="we-ni"><b>Noche</b><i aria-hidden="true"></i></button>
+                </div>
+              </div>
+            </div>
+            <p class="sv-err" data-err="avail" hidden></p>
+          </div>
+        </div>
+
+        <!-- Paso 4 — Detalles finales -->
+        <div class="sv-pane" data-pane="4" hidden>
+          <div class="sv-rev">
+            <section class="sv-sec">
+              <div class="sv-sec-h"><h2>Información personal</h2><button class="sv-edit" type="button" data-action="edit" data-step-target="1">Editar</button></div>
+              <dl class="sv-dl is-3">
+                <div class="is-w"><dt>Nombre</dt><dd data-sum="name"></dd></div>
+                <div><dt>Nacimiento</dt><dd data-sum="dob"></dd></div>
+                <div><dt>Ciudad</dt><dd data-sum="city"></dd></div>
+                <div class="is-w"><dt>Instagram</dt><dd data-sum="igHandle"></dd></div>
+              </dl>
+            </section>
+            <section class="sv-sec">
+              <div class="sv-sec-h"><h2>Detalles del tatuaje</h2><button class="sv-edit" type="button" data-action="edit" data-step-target="2">Editar</button></div>
+              <dl class="sv-dl is-3">
+                <div class="is-w"><dt>Idea</dt><dd data-sum="idea"></dd></div>
+                <div><dt>Estilo</dt><dd data-sum="color"></dd></div>
+                <div><dt>Zona</dt><dd data-sum="zone"></dd></div>
+                <div><dt>Tamaño</dt><dd data-sum="size"></dd></div>
+              </dl>
+            </section>
+            <section class="sv-sec">
+              <div class="sv-sec-h"><h2>Imágenes de referencia</h2><button class="sv-edit" type="button" data-action="edit" data-step-target="2">Editar</button></div>
+              <div class="sv-gal is-sm" data-summary-gallery hidden></div>
+              <p class="sv-none" data-summary-nofiles>No has añadido imágenes.</p>
+            </section>
+            <section class="sv-sec">
+              <div class="sv-sec-h"><h2>Disponibilidad</h2><button class="sv-edit" type="button" data-action="edit" data-step-target="3">Editar</button></div>
+              <div class="sv-tags" data-summary-avail></div>
+            </section>
+            <section class="sv-sec">
+              <div class="sv-sec-h"><h2><label for="sv-notes">Notas adicionales</label></h2><span class="sv-none">Opcional</span></div>
+              <textarea id="sv-notes" class="sv-input sv-area sv-area--notes" placeholder="Alergias, una fecha especial, dudas…" data-input="notes"></textarea>
+            </section>
+          </div>
+          <p class="sv-info" data-text="Enviar la consulta no confirma una cita ni implica ningún pago. Te escribiré por Instagram a @{ig} cuando la haya revisado."></p>
+          <div class="sv-sr" aria-hidden="true"><label>No rellenar este campo<input type="text" name="hp_campo" tabindex="-1" autocomplete="off" data-honeypot></label></div>
+          <p class="sv-err" role="alert" data-send-error hidden>No se pudo enviar la consulta. Revisa tu conexión e inténtalo de nuevo; tus datos siguen aquí.</p>
+        </div>
+
+        <div class="sv-actions">
+          <button class="sv-tl" type="button" data-action="back" data-back>← Inicio</button>
+          <button class="sv-btn" type="button" data-action="next">Continuar</button>
+          <button class="sv-btn" type="button" data-action="submit" data-submit hidden></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ═══ Confirmación ═══ -->
+  <main class="sv-wrap sv-done" data-screen="success" hidden>
+    <div class="sv-done-in">
+      <svg class="sv-badge" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#915B20"></circle><path d="M21 33l7.5 7.5L43 25" stroke="#FCF4E6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <h1 class="sv-serif sv-h">Consulta enviada</h1>
+      <p data-text="Gracias, {firstName}. Revisaré tu idea y te escribiré por Instagram a @{ig}."></p>
+      <ol class="sv-next">
+        <li><b>1</b>Reviso tu idea y tus referencias.</li>
+        <li><b>2</b>Te escribo por Instagram con un precio aproximado y fechas.</li>
+        <li><b>3</b>Si te encaja, acordamos la cita.</li>
+      </ol>
+      <div class="sv-done-a">
+        <button class="sv-btn" type="button" data-action="restart">Volver al inicio</button>
+        <a class="sv-btn2" href="https://www.instagram.com/dodogioo" target="_blank" rel="noopener noreferrer">Ir a @dodogioo</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ Preguntas frecuentes ═══ -->
+  <main class="sv-wrap sv-page" data-screen="faq" hidden>
+    <div class="sv-pgrid">
+      <div><h1 class="sv-serif sv-pt">Preguntas frecuentes</h1></div>
+      <div class="sv-acc">
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-0" aria-expanded="false" aria-controls="sv-faq-0"><span>¿Cómo funciona la consulta?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-0" role="region" aria-labelledby="sv-faq-b-0"><div><p>Cuéntame qué tienes en mente, comparte tus referencias y dime qué días tienes disponibles para coordinar la disponibilidad. Revisaré tu solicitud y te escribiré por Instagram para hablar sobre tu idea, darte un precio aproximado y coordinar una fecha.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-1" aria-expanded="false" aria-controls="sv-faq-1"><span>¿Por dónde me contactarás?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-1" role="region" aria-labelledby="sv-faq-b-1"><div><p>Únicamente vía Instagram, ya que no comparto mi número de teléfono.</p><p>Te mandaré un mensajito al usuario de Instagram que me indiques. Recuerda configurar tu cuenta para que puedas recibir mensajitos.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-2" aria-expanded="false" aria-controls="sv-faq-2"><span>¿Cuánto cuesta un tatuaje?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-2" role="region" aria-labelledby="sv-faq-b-2"><div><p>Depende mucho del tamaño, de la zona a tatuar, de los detalles que llevará y, sobre todo, del diseño.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-3" aria-expanded="false" aria-controls="sv-faq-3"><span>¿Hay que hacer algún abono?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-3" role="region" aria-labelledby="sv-faq-b-3"><div><p>Claro que sí. Se realiza un abono del 30% del valor correspondiente y tu cita quedará agendada una vez que hayamos coordinado la fecha.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-4" aria-expanded="false" aria-controls="sv-faq-4"><span>¿Cuánto dura una sesión?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-4" role="region" aria-labelledby="sv-faq-b-4"><div><p>Depende mucho del diseño. Una sesión puede durar entre media hora y tres horas.</p><p>A veces hay factores que pueden hacer que la cita dure un poco más o un poco menos. Solo ten en cuenta que ningún tatuaje se hace con prisa ni apuros. De todas formas, te asesoraré durante el proceso.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-5" aria-expanded="false" aria-controls="sv-faq-5"><span>¿Puedo pedir cambios en el diseño?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-5" role="region" aria-labelledby="sv-faq-b-5"><div><p>Claro que sí. Puedes indicarme las cositas que quieras cambiar antes de la sesión.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-6" aria-expanded="false" aria-controls="sv-faq-6"><span>En caso de que ya no quiera tatuarme y haya realizado un anticipo, ¿hay devolución?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-6" role="region" aria-labelledby="sv-faq-b-6"><div><p>No hay devolución una vez realizado el depósito, así que piénsalo bien antes de hacerlo.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-7" aria-expanded="false" aria-controls="sv-faq-7"><span>¿Es posible reprogramar la cita en caso de que no pueda asistir?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-7" role="region" aria-labelledby="sv-faq-b-7"><div><p>Claro que sí. Solo indícame con la mayor antelación posible para evitar inconvenientes. Luego de eso, podemos ver qué fecha estaría mejor.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-8" aria-expanded="false" aria-controls="sv-faq-8"><span>¿Cuánto tiempo me podrías esperar después de la hora acordada?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-8" role="region" aria-labelledby="sv-faq-b-8"><div><p>El tiempo de espera es de 15 a 20 minutos como máximo. Si demoras más de eso, daré por hecho que debemos aplazar la cita para otro día.</p></div></div>
+          </div>
+          <div class="sv-acc-i" data-faq>
+            <h2 class="sv-acc-h"><button class="sv-acc-b" id="sv-faq-b-9" aria-expanded="false" aria-controls="sv-faq-9"><span>¿Puedo llevar algún acompañante?</span><span class="sv-pm" aria-hidden="true"></span></button></h2>
+            <div class="sv-acc-p" id="sv-faq-9" role="region" aria-labelledby="sv-faq-b-9"><div><p>Claro que sí. El máximo permitido por cliente es de una persona adicional como acompañante.</p></div></div>
+          </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ Cuidados posteriores ═══ -->
+  <main class="sv-wrap sv-page" data-screen="care" hidden>
+    <div class="sv-pgrid">
+      <div>
+        <h1 class="sv-serif sv-pt">Cuidados posteriores</h1>
+        <p class="sv-pp">Tu tatuaje necesita cuidados especiales durante su cicatrización. Sigue estas recomendaciones para mantenerlo sano y conservarlo súper bien.</p>
+      </div>
+      <div>
+        <div class="sv-care">
+          <section><span class="sv-care-n">01</span><div><h2>Limpieza</h2><ul><li>Lava tus manos antes de tocar el tatuaje.</li><li>Limpia suavemente con agua tibia y jabón neutro.</li><li>Seca con papel absorbente, sin frotar.</li></ul></div></section>
+          <section><span class="sv-care-n">02</span><div><h2>Hidratación</h2><ul><li>Aplica una capa fina de crema hidratante sin perfume (la que te recomiende).</li><li>Evita aplicar demasiada cantidad.</li></ul></div></section>
+          <section><span class="sv-care-n">03</span><div><h2>Evita durante la cicatrización</h2><ul><li>Sol directo en la zona.</li><li>Piscinas, playas y jacuzzis.</li><li>Rascar o retirar costras.</li><li>Ropa ajustada y fricción sobre la zona.</li></ul></div></section>
+          <section><span class="sv-care-n">04</span><div><h2>Actividad física y sudor</h2><ul><li>Durante los primeros días, evita los entrenamientos intensos o las actividades que te hagan sudar demasiado.</li><li>Si sudas, limpia suavemente la zona siguiendo las indicaciones de cuidado y sécala con toquecitos, sin frotar.</li></ul></div></section>
+          <section><span class="sv-care-n">05</span><div><h2>Es normal</h2><p>Puedes experimentar un poco de enrojecimiento, picazón y descamación. No arranques la piel que se desprenda y no te rasques.</p></div></section>
+          <section><span class="sv-care-n">06</span><div><h2>Protección</h2><p>Cuando esté completamente cicatrizado, utiliza protector solar SPF 30-50 para proteger tu tatuaje.</p></div></section>
+        </div>
+        <aside class="sv-care-note"><span>Nota</span><p>En caso de que requieras un retoque, puedes enviarme un mensajito.</p></aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ Vista ampliada de imagen ═══ -->
+  <div class="sv-lb" role="dialog" aria-modal="true" aria-label="Imagen de referencia ampliada" data-lightbox hidden>
+    <button class="sv-lb-x" type="button" data-action="close-lightbox" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"></path></svg></button>
+    <img data-lb-img alt="" hidden>
+    <p class="sv-lb-c" data-lb-heic hidden>Este formato no tiene vista previa en el navegador.</p>
+    <p class="sv-lb-c" data-lb-name></p>
+  </div>
+
+  <!-- ═══ Pie ═══ -->
+  <footer class="sv-wrap sv-foot">
+    <span data-copyright>© Dodogioo</span>
+    <a href="https://www.instagram.com/dodogioo" target="_blank" rel="noopener noreferrer">Instagram · @dodogioo</a>
+  </footer>
+</div>
+
+<script src="js/config.js" defer></script>
+<script src="js/dom.js" defer></script>
+<script src="js/state.js" defer></script>
+<script src="js/validations.js" defer></script>
+<script src="js/navigation.js" defer></script>
+<script src="js/form.js" defer></script>
+<script src="js/gallery.js" defer></script>
+<script src="js/images.js" defer></script>
+<script src="js/captcha.js" defer></script>
+<script src="js/summary.js" defer></script>
+<script src="js/submission.js" defer></script>
+<script src="js/faq.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

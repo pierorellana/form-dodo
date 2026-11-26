@@ -1,0 +1,83 @@
+/* Responsive mediante container queries sobre `.sv` (container-name: sv).
+   Se mide el ancho del contenedor, no el de la ventana: las mismas reglas del
+   prototipo aprobado (móvil < 768 · tablet ≥ 768 · portátil ≥ 1024 · escritorio ≥ 1280). */
+
+/* ── Móvil estrecho ───────────────────────────────────────────────── */
+@container sv (max-width: 479px) {
+  .sv-av .sv-avb { align-items: center; text-align: center; padding: 10px 6px; }
+  .sv-av .sv-avb i { top: 6px; right: 6px; margin-top: 0; width: 14px; height: 14px; }
+  .sv-av .sv-avb i::after { left: 3px; top: 3.5px; width: 5px; height: 2.5px; }
+}
+
+/* Barra de acciones fija al borde inferior en móvil */
+@container sv (max-width: 767px) {
+  .sv-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    background: var(--bg);
+    margin-left: calc(-1 * var(--gutter-l));
+    margin-right: calc(-1 * var(--gutter-r));
+    padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom)) var(--gutter-l);
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .sv-actions .sv-btn { flex: 1; max-width: 260px; }
+}
+
+@container sv (max-width: 359px) {
+  .sv-nl { padding: 0 7px; font-size: 14px; }
+  .sv-date { grid-template-columns: 60px 1px minmax(0, 1fr) 1px 80px; }
+}
+
+/* ── Móvil grande ─────────────────────────────────────────────────── */
+@container sv (min-width: 560px) {
+  .sv-row { grid-template-columns: 1fr 1fr; }
+  .sv-dl.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sv-gal.n1 { grid-template-columns: minmax(0, 180px); }
+  .sv-step-l { display: block; margin-top: 2px; }
+}
+
+/* ── Tablet ───────────────────────────────────────────────────────── */
+@container sv (min-width: 768px) {
+  .sv-wrap { --gutter: 40px; }
+  .sv-lb { padding: 64px 48px 32px; }
+  .sv-form .sv-fgrid { max-width: 600px; margin: 0 auto; }
+  .sv-home { padding-top: 40px; }
+  .sv-pgrid { max-width: 680px; margin: 0 auto; }
+  .sv-pay { margin-top: 48px; }
+  .sv-pay-g { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .sv-pay-c { grid-template-columns: 1fr; gap: 8px; align-items: start; align-content: start; }
+  .sv-pay-l { flex-direction: column; gap: 8px; }
+}
+
+/* ── Portátil / iPad horizontal ───────────────────────────────────── */
+@container sv (min-width: 1024px) {
+  .sv-wrap { --gutter: 56px; }
+  .sv-home { padding-bottom: 56px; }
+  .sv-hero { margin-left: 6%; }
+  .sv-form { padding-top: 32px; }
+  .sv-form .sv-fgrid { max-width: none; grid-template-columns: minmax(0, 300px) minmax(0, 560px); justify-content: space-between; gap: 64px; }
+  .sv-aside { position: sticky; top: 32px; align-self: start; display: flex; flex-direction: column; }
+  .sv-steps { grid-template-columns: 1fr; gap: 0; margin-top: 26px; order: 3; }
+  .sv-step { padding: 12px 0 12px 18px; font-size: 15px; min-height: 44px; }
+  .sv-step::before { top: 12px; bottom: 12px; right: auto; width: 2px; height: auto; }
+  .sv-step-l { display: inline; margin: 0; }
+  .sv-stepn { margin-top: 0; }
+  .sv-asnote { display: block; font-size: 14px; color: var(--mute); margin: 28px 0 0; padding-top: 18px; border-top: 1px solid var(--line); order: 4; line-height: 1.55; }
+  .sv-main { padding-top: 6px; }
+  .sv-pgrid { max-width: none; grid-template-columns: minmax(0, 340px) minmax(0, 620px); justify-content: space-between; gap: 64px; }
+  .sv-pgrid > div:first-child { position: sticky; top: 32px; align-self: start; }
+}
+
+/* ── Escritorio ───────────────────────────────────────────────────── */
+@container sv (min-width: 1280px) {
+  .sv-form .sv-fgrid { grid-template-columns: minmax(0, 320px) minmax(0, 580px); justify-content: center; gap: 120px; }
+  .sv-pgrid { justify-content: center; gap: 96px; }
+}
+
+/* ── Escritorio grande ────────────────────────────────────────────── */
+@container sv (min-width: 1600px) {
+  .sv-wrap { max-width: 1360px; }
+  .sv-form .sv-fgrid { gap: 180px; }
+}

@@ -1,0 +1,18 @@
+/* Keyframes del prototipo. Las propiedades `animation` viven junto a cada componente. */
+@keyframes svFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes svIn   { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes svR    { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes svL    { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes svOut  { to { opacity: 0; transform: scale(.92); } }
+@keyframes svPop  { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes svDraw { to { stroke-dashoffset: 0; } }
+@keyframes svSpin { to { transform: rotate(360deg); } }
+
+/* Movimiento reducido: se conservan los estados finales, sin desplazamientos. */
+@media (prefers-reduced-motion: reduce) {
+  .sv *, .sv *::before, .sv *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+  }
+}

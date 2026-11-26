@@ -1,0 +1,26 @@
+/* Dodogioo — tokens de diseño (Soft Editorial).
+   Dos colores base: arena #F6D9AB y marrón #915B20; el resto deriva de ellos. */
+:root {
+  --bg: #F6D9AB;
+  --field: #FCF1DF;
+  --surf: #F9E6C8;
+  --surf-h: #EECFA0;
+  --line: #E0BD8C;
+  --bd: #D0A976;
+  --bd-h: #B98D58;
+  --bd-done: #C49A63;
+  --brand: #915B20;
+  --brand-h: #7B4D1B;
+  --ink: #684217;
+  --ink2: #774B1A;
+  --mute: #82521D;
+  --ph: #9A6A31;
+  --on: #FCF4E6;
+  --on2: #F8E4C5;
+  --err: #543513;
+  --focus: #915B20;
+  --r: 12px;
+
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: Newsreader, Georgia, serif;
+}

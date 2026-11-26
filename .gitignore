@@ -1,0 +1,8 @@
+# Secretos y archivos locales: nunca subir al repositorio
+.env
+.env.*
+.netlify/
+node_modules/
+.DS_Store
+tests/.jsc-bundle.tmp.js
+.dev-preview/
