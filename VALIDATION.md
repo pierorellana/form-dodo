@@ -79,11 +79,11 @@ queda en dos columnas sin teléfono, sin desbordes.
 
 | Prueba | Resultado |
 |---|---|
-| Lógica del servidor (`python3 tests/run.py`): validación, edad, fechas, fotos, asunto, texto y HTML del correo, escapado contra inyección | 48/48 |
+| Lógica del servidor (`python3 tests/run.py`): validación, edad, fechas, fotos, asunto, texto y HTML del correo, escapado contra inyección | 50/50 |
 | Función completa con un Resend simulado: 1 correo con asunto, texto, HTML y fotos adjuntas (nombre y tipo correctos); varios destinatarios; remitente configurable | Correcto |
 | Fallos: Resend rechaza (502, sin filtrar su mensaje al cliente) · error de red (502) · falta configuración (500) | Correcto |
-| Seguridad: origen ajeno 403 · GET 405 · JSON roto 400 · campo trampa 422 · demasiado rápido 422 · menor de edad 422 · 4 fotos 422 · 6.º envío de la misma IP 429 · Turnstile ausente/inválido/válido · HTML y cabeceras inyectadas en nombre/idea/notas neutralizadas | Correcto |
-| Navegador → servidor de pruebas: 3 fotos · sin fotos · HEIC no decodificable (mensaje específico, datos conservados, reintento sin él) · `?simularError=1` + reintento · campo trampa · envío demasiado rápido | Correcto |
+| Seguridad: origen ajeno 403 · GET 405 · JSON roto 400 · campo trampa 422 · demasiado rápido 422 · menor de edad 422 · sin fotos 422 · 4 fotos 422 · 6.º envío de la misma IP 429 · Turnstile ausente/inválido/válido · HTML y cabeceras inyectadas en nombre/idea/notas neutralizadas | Correcto |
+| Navegador → servidor de pruebas: 3 fotos · 1 foto · sin fotos rechazado · HEIC no decodificable (mensaje específico, datos conservados, reintento sin él) · `?simularError=1` + reintento · campo trampa · envío demasiado rápido | Correcto |
 | Cabeceras CSP de `netlify.toml` aplicadas en el servidor local | 0 violaciones |
 | Etiquetas del servidor (zonas, tamaños, disponibilidad) frente al HTML | Coinciden (12 · 5 · 6) |
 

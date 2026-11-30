@@ -70,7 +70,7 @@
 
     // Se vuelven a validar todos los pasos antes de enviar.
     for (let n = 1; n <= 4; n++) {
-      const errors = validations.validate(n, s.f);
+      const errors = validations.validate(n, s.f, s.files);
       if (validations.hasErrors(errors)) { store.set({ step: n, errors, banner: true }, App.navigation.top); return; }
     }
 
@@ -89,7 +89,7 @@
   }
 
   function render(s) {
-    button.disabled = s.sending || !validations.isFormValid(s.f);
+    button.disabled = s.sending || !validations.isFormValid(s.f, s.files);
     dom.setAttr(button, 'aria-busy', String(s.sending));
 
     const nextMode = s.sending ? 'sending' : (s.sendErr ? 'retry' : 'send');

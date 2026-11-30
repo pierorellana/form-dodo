@@ -23,8 +23,9 @@
   }
 
   /** Valida los campos de un paso. Devuelve { campo: mensaje } (vacío si todo está bien). */
-  function validate(step, f) {
+  function validate(step, f, files) {
     const e = {};
+    const activeFiles = Array.isArray(files) ? files.filter((file) => !file.out) : [];
     if (step === 1) {
       if (f.name.trim().length < 3) e.name = 'Escribe tu nombre completo.';
       const dob = dobError(f);
@@ -38,6 +39,7 @@
     if (step === 2) {
       if (f.idea.trim().length < config.ideaMinLength) e.idea = 'Cuéntame un poco más (mínimo ' + config.ideaMinLength + ' caracteres).';
       if (!f.color) e.color = 'Elige una opción.';
+      if (!activeFiles.length) e.photos = 'Añade al menos una imagen de referencia.';
       if (!f.zone) e.zone = 'Elige una zona.';
       else if (f.zone === 'otra' && !f.zoneOther.trim()) e.zone = 'Indica la zona.';
       if (!f.size) e.size = 'Elige un tamaño.';
@@ -50,7 +52,7 @@
   const hasErrors = (errors) => Object.keys(errors).length > 0;
 
   /** ¿Están completos y correctos los pasos 1–3? (habilita el botón de enviar) */
-  const isFormValid = (f) => [1, 2, 3].every((step) => !hasErrors(validate(step, f)));
+  const isFormValid = (f, files) => [1, 2, 3].every((step) => !hasErrors(validate(step, f, files)));
 
   App.validations = { cleanIg, dobError, validate, hasErrors, isFormValid };
 })(window.Dodogioo = window.Dodogioo || {});

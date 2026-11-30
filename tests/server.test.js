@@ -19,7 +19,7 @@ const base = () => ({
     ig: '@Maria.Fer_95', ig2: 'maria.fer_95', idea: 'Una rama de olivo fine line con pequeñas hojas',
     color: 'bn', zone: 'antebrazo', zoneOther: '', size: 'm', sizeCustom: '', avail: ['wd-am', 'we-pm'], notes: ''
   },
-  photos: [], hp: '', elapsedMs: 30000
+  photos: [PHOTO], hp: '', elapsedMs: 30000
 });
 const withField = (key, value) => { const p = base(); p.fields[key] = value; return p; };
 const errorsOf = (payload) => { const r = validate(payload, { now: NOW }); return r.ok ? {} : r.errors; };
@@ -51,6 +51,8 @@ check('tamaño custom sin medida', 'size' in errorsOf(withField('size', 'custom'
 check('disponibilidad vacía', 'avail' in errorsOf(withField('avail', [])));
 check('disponibilidad inválida', 'avail' in errorsOf(withField('avail', ['xx'])));
 check('notas demasiado largas', 'notes' in errorsOf(withField('notes', 'n'.repeat(1001))));
+{ const p = base(); p.photos = []; check('sin fotos → rechazado', errorsOf(p).photos === 'required'); }
+{ const p = base(); p.photos = [PHOTO]; check('1 foto ok', !('photos' in errorsOf(p))); }
 { const p = base(); p.photos = [PHOTO, PHOTO, PHOTO]; check('3 fotos ok', !('photos' in errorsOf(p))); }
 { const p = base(); p.photos = [PHOTO, PHOTO, PHOTO, PHOTO]; check('4 fotos → rechazado', errorsOf(p).photos === 'too_many'); }
 { const p = base(); p.photos = ['AAAA' + 'A'.repeat(100)]; check('no es JPEG', errorsOf(p).photos === 'invalid'); }
@@ -91,8 +93,9 @@ check('oneLine trunca', oneLine('x'.repeat(30), 10).length === 10 && oneLine('x'
   check('asunto en una sola línea (sin inyección de cabeceras)', r.ok && !/[\r\n]/.test(r.email.subject));
 }
 {
-  const r = processConsultation(base(), { now: NOW });
-  check('sin fotos', r.ok && /Fotos de referencia: Ninguna/.test(r.email.text));
+  const p = base(); p.photos = [];
+  const r = processConsultation(p, { now: NOW });
+  check('proceso sin fotos rechazado', !r.ok && r.errors.photos === 'required');
 }
 {
   const p = base(); p.fields.zone = 'otra'; p.fields.zoneOther = 'Nuca'; p.fields.size = 'custom'; p.fields.sizeCustom = '7 × 4 cm';

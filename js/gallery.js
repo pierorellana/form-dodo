@@ -36,19 +36,20 @@
     }
   }
 
-  /** Valida y añade una imagen (o reemplaza la indicada por `replaceId`). Una por vez. */
-  function addFiles(list, replaceId) {
-    const file = list && list[0];
-    if (!file) return;
-    const fail = (message) => store.set({ fileErr: message, drag: false });
+  /** Valida una imagen y devuelve un mensaje de error, o una cadena vacía si es válida. */
+  function validateFile(file) {
+    const ext = (String(file.name || '').match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
+    if (!(ACCEPTED_TYPES.test(file.type) || ACCEPTED_EXTENSIONS.indexOf(ext) > -1)) return '«' + file.name + '» no es compatible. Usa JPG, PNG o HEIC.';
+    if (file.size > config.maxFileBytes) return '«' + file.name + '» supera los ' + (config.maxFileBytes / 1048576) + ' MB.';
+    return '';
+  }
 
-    const live = store.get().files.filter((x) => !x.out).length;
-    if (!replaceId && live >= config.maxFiles) { fail('Ya tienes ' + config.maxFiles + ' imágenes. Quita una para añadir otra.'); return; }
-
+  /** Añade una imagen válida o reemplaza la indicada por `replaceId`. */
+  function addOne(file, replaceId) {
+    const error = validateFile(file);
+    if (error) return error;
     const ext = (String(file.name || '').match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
     const isHeic = /heic|heif/i.test(file.type) || ext === 'heic' || ext === 'heif';
-    if (!(ACCEPTED_TYPES.test(file.type) || ACCEPTED_EXTENSIONS.indexOf(ext) > -1)) { fail('«' + file.name + '» no es compatible. Usa JPG, PNG o HEIC.'); return; }
-    if (file.size > config.maxFileBytes) { fail('«' + file.name + '» supera los ' + (config.maxFileBytes / 1048576) + ' MB.'); return; }
 
     fileSeq += 1;
     const id = 'f' + fileSeq;
@@ -57,9 +58,43 @@
       const files = s.files.slice();
       const at = replaceId ? files.findIndex((x) => x.id === replaceId) : -1;
       if (at > -1) files[at] = item; else files.push(item);
-      return { files, fileErr: '', drag: false };
+      return { files };
     });
     readFile(file, id);
+    return '';
+  }
+
+  /** Valida y añade todas las imágenes seleccionadas, hasta completar el máximo. */
+  function addFiles(list, replaceId) {
+    const selected = Array.prototype.slice.call(list || []);
+    if (!selected.length) return;
+    const errors = [];
+
+    if (replaceId) {
+      const error = addOne(selected[0], replaceId);
+      if (error) errors.push(error);
+    } else {
+      const live = store.get().files.filter((x) => !x.out).length;
+      if (live >= config.maxFiles) {
+        errors.push('Ya tienes ' + config.maxFiles + ' imágenes. Quita una para añadir otra.');
+      } else {
+        const available = config.maxFiles - live;
+        let added = 0;
+        let overflow = false;
+        selected.forEach((file) => {
+          if (added >= available) {
+            const error = validateFile(file);
+            if (error) errors.push(error); else overflow = true;
+            return;
+          }
+          const error = addOne(file);
+          if (error) errors.push(error); else added += 1;
+        });
+        if (overflow) errors.push('Solo puedes añadir hasta ' + config.maxFiles + ' imágenes.');
+      }
+    }
+
+    store.set({ fileErr: errors[0] || '', drag: false });
   }
 
   function removeFile(id) {
@@ -160,8 +195,9 @@
     dom.setHidden(els.full, live < config.maxFiles);
     dom.setClass(els.dropzone, 'is-drag', s.drag);
 
-    dom.setText(els.error, s.fileErr);
-    dom.setHidden(els.error, !s.fileErr);
+    const requiredError = !live && s.errors.photos ? s.errors.photos : '';
+    dom.setText(els.error, s.fileErr || requiredError);
+    dom.setHidden(els.error, !(s.fileErr || requiredError));
 
     dom.setHidden(els.gallery, s.files.length === 0);
     els.gallery.className = 'sv-gal n' + Math.max(1, Math.min(config.maxFiles, s.files.length));

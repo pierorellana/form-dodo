@@ -84,7 +84,8 @@ function validate(payload, opts) {
   if (notes.length > LIMITS.notesMax) errors.notes = 'too_long';
 
   const photos = Array.isArray(p.photos) ? p.photos : [];
-  if (photos.length > LIMITS.maxPhotos) errors.photos = 'too_many';
+  if (!photos.length) errors.photos = 'required';
+  else if (photos.length > LIMITS.maxPhotos) errors.photos = 'too_many';
   else if (photos.some((b64) => typeof b64 !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(b64) ||
     b64.indexOf('/9j/') !== 0 || base64Bytes(b64) > LIMITS.maxPhotoBytes)) errors.photos = 'invalid';
 

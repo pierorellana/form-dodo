@@ -31,7 +31,7 @@
 
   function next() {
     const s = store.get();
-    const errors = validations.validate(s.step, s.f);
+    const errors = validations.validate(s.step, s.f, s.files);
     if (validations.hasErrors(errors)) { store.set({ errors, banner: true }, top); return; }
     const step = s.step + 1;
     store.set({ step, maxStep: Math.max(s.maxStep, step), dir: 1, errors: {}, banner: false }, top);
